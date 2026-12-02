@@ -1,2 +1,7 @@
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /dashboard
+Disallow: /moderator
+Disallow: /settings
+
+Sitemap: https://YOUR-DOMAIN/sitemap.xml
