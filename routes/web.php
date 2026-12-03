@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\AuthController;
 
 Route::get('/', HomeController::class)->name('home');
 
@@ -20,4 +21,8 @@ Route::get('/sitemap.xml', function () {
         200,
         ['Content-Type' => 'application/xml'],
     );
+});
+
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
 });
